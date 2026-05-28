@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail AI Command Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1>Gmail AI Command Center</h1>
+          <p>Automatic inbox scanning with frosted glass AI workflows.</p>
+        </div>
+      </div>
+      <div class="connect-panel" id="connectPanel">
+        <button class="button primary" id="loginBtn">Connect Gmail</button>
+        <div class="connect-note">Login to sync your inbox, then the app scans automatically.</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-label">Inbox Snapshot</div>
+        <div class="status-pill" id="scanStatus">Not scanning</div>
+      </div>
+      <div class="mail-list" id="mailList"></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <div class="status-label">Account</div>
+          <div id="accountName">Not connected</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="button secondary" id="refreshBtn">Refresh Inbox</button>
+          <button class="button secondary" id="autoScanBtn">Auto Scan</button>
+        </div>
+      </header>
+
+      <section class="content-card">
+        <div class="section-header">
+          <div>
+            <h2>Selected email</h2>
+            <div class="small-note">Auto-loaded from the most recent unread item.</div>
+          </div>
+        </div>
+        <div id="messageView" class="message-view">
+          <p class="placeholder">Once connected, your inbox is scanned automatically and the latest thread appears here.</p>
+        </div>
+      </section>
+
+      <section class="content-card actions-card">
+        <div class="section-header">
+          <div>
+            <h2>AI Assistant</h2>
+            <div class="small-note">Generate summaries, replies, translation, priority detection, and more.</div>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <button class="button primary" id="summaryBtn">AI Summary</button>
+          <button class="button" id="replyBtn">Draft Reply</button>
+          <button class="button" id="priorityBtn">Priority Detection</button>
+          <button class="button" id="categorizeBtn">Smart Categorize</button>
+          <button class="button" id="eventsBtn">Meeting Extraction</button>
+          <button class="button" id="sentimentBtn">Sentiment</button>
+          <button class="button" id="followupBtn">Follow-up Reminder</button>
+          <button class="button" id="translateBtn">Translate</button>
+        </div>
+        <div class="translate-row">
+          <label for="languageSelect">Translate to:</label>
+          <select id="languageSelect">
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Portuguese">Portuguese</option>
+          </select>
+        </div>
+        <textarea id="aiOutput" rows="8" placeholder="AI output appears here..."></textarea>
+        <div class="voice-row">
+          <button class="button secondary" id="voiceBtn">Start Voice Command</button>
+          <span class="voice-status" id="voiceStatus">Voice commands ready</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

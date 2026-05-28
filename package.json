@@ -1,0 +1,18 @@
+{
+  "name": "gmail-ai-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dark sleek Gmail AI desktop-style web app with Gmail API integration and AI summaries.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "googleapis": "^121.0.0",
+    "openai": "^4.4.0"
+  }
+}
